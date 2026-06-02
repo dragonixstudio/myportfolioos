@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "HeroContent": {
+      "title": "Hero Section Content",
+      "description": "Content for the Hero landing visualization",
+      "type": "object",
+      "properties": {
+        "titleName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "bio": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleName", "tagline", "bio"]
+    },
+    "AboutContent": {
+      "title": "About Section Biography",
+      "description": "Zain Khan's primary details and portraits",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "desc1": { "type": "string" },
+        "desc2": { "type": "string" },
+        "portraitUrl": { "type": "string" },
+        "signatureUrl": { "type": "string" }
+      },
+      "required": ["title", "desc1", "desc2"]
+    },
+    "Project": {
+      "title": "Project Listing",
+      "description": "A showcase project built by Zain",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metrics": { "type": "string" },
+        "status": { 
+          "type": "string", 
+          "enum": ["Completed", "In Progress", "Optimizing"] 
+        }
+      },
+      "required": ["name", "description", "category", "tags", "status"]
+    },
+    "Skill": {
+      "title": "Skill Aspect",
+      "description": "An administrative tech skill metric",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "logo": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "required": ["name", "logo"]
+    },
+    "Service": {
+      "title": "Offered Service",
+      "description": "Operations or consultancy solutions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "iconName": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "required": ["title", "description"]
+    },
+    "SocialChannels": {
+      "title": "Social Channels Listing",
+      "description": "Handles for outer profiles",
+      "type": "object",
+      "properties": {
+        "linkedin": { "type": "string" },
+        "instagram": { "type": "string" },
+        "github": { "type": "string" },
+        "email": { "type": "string" },
+        "cvUrl": { "type": "string" }
+      }
+    },
+    "IncomingMessage": {
+      "title": "Contact Inbound Message",
+      "description": "Submission payload details from web form",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "company": { "type": "string" },
+        "service": { "type": "string" },
+        "budget": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "email", "message"]
+    }
+  },
+  "firestore": {
+    "hero_content/landing": {
+      "schema": "HeroContent",
+      "description": "Static hero layout values"
+    },
+    "about/biography": {
+      "schema": "AboutContent",
+      "description": "Biography description details"
+    },
+    "projects/{id}": {
+      "schema": "Project",
+      "description": "Showcase projects dynamically loaded"
+    },
+    "skills/{id}": {
+      "schema": "Skill",
+      "description": "Dynamic tech badges metrics"
+    },
+    "services/{id}": {
+      "schema": "Service",
+      "description": "Dynamic service modules"
+    },
+    "social_links/handles": {
+      "schema": "SocialChannels",
+      "description": "Dynamic outer connection links"
+    },
+    "messages/{id}": {
+      "schema": "IncomingMessage",
+      "description": "Contact form responses"
+    }
+  }
+}

@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #ea3838;
+  --color-brand-red-dark: #b62222;
+  --color-brand-bg-dark: #070708;
+  --color-brand-card: #0d0d10;
+  --color-brand-card-hover: #15151b;
+  --color-brand-gray: #888894;
+  --font-display: "Space Grotesk", "Orbitron", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050506;
+    color: #f1f1f3;
+  }
+}
+
+/* Custom glow animations and UI utilities */
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(234, 56, 56, 0.4), 0 0 3px rgba(234, 56, 56, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(234, 56, 56, 0.7), 0 0 5px rgba(234, 56, 56, 0.3);
+  }
+}
+
+.anim-neon-pulse {
+  animation: neon-pulse 3s infinite ease-in-out;
+}
+
+@keyframes text-glow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(234, 56, 56, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 16px rgba(234, 56, 56, 0.8), 0 0 4px rgba(234, 56, 56, 0.4);
+  }
+}
+
+.anim-text-glow {
+  animation: text-glow 4s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.anim-float {
+  animation: float 5s infinite ease-in-out;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050506;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #202027;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ea3838;
+}
+
+/* Glassmorphism panel styling */
+.glass-panel {
+  background: rgba(13, 13, 16, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-crimson {
+  background: rgba(13, 13, 16, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(234, 56, 56, 0.15);
+}
+
+/* Custom scanlines for retro dashboard look */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Print Stylesheet for flawless CV output */
+@media print {
+  /* Hide interactive web nodes */
+  #portfolio-scroll-wrapper,
+  header,
+  nav,
+  aside,
+  button,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  html, body, #root, #root > div {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Make sure the modal content expands and matches paper rules */
+  div.fixed.inset-0 {
+    position: relative !important;
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+
+  div.fixed.inset-0 > div {
+    max-width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+
+  /* Force headers and texts to be pure high-contrast print-favouring colors */
+  h1, h2, h3, h4, h5, h6, p, li, span, a {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+
+  /* Remove backdrop filters, frames, and background patterns */
+  .bg-[#09090c], .bg-[#09090c]\/80, .bg-[#0b0b0f], .bg-[#050506], .bg-white\/5 {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+
+  .text-brand-gray, .text-brand-gray\/85, .text-brand-gray\/80, .text-brand-gray\/90, .text-white\/30, .text-white\/50 {
+    color: #333333 !important;
+  }
+
+  /* Text colors on dark sections now white/black */
+  .p-3.rounded-lg.bg-white\/5 {
+    background: transparent !important;
+    border: 1px solid #dddddd !important;
+    padding: 0.5rem !important;
+  }
+
+  .border-white\/10, .border-white\/5, .border-brand-red\/30 {
+    border-color: #cccccc !important;
+  }
+}

@@ -1,0 +1,136 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global safety net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && 
+             (request.auth.token.email == "zk03120036@gmail.com" || request.auth.token.email == "dragonixassets@gmail.com") && 
+             request.auth.token.email_verified == true;
+    }
+
+    // Validation functions
+    function isValidString(val, minSize, maxSize) {
+      return val is string && val.size() >= minSize && val.size() <= maxSize;
+    }
+
+    // hero_content validation
+    function isValidHeroContent(data) {
+      return data.keys().hasAll(["titleName", "tagline", "bio"]) &&
+             isValidString(data.titleName, 1, 100) &&
+             isValidString(data.tagline, 1, 150) &&
+             isValidString(data.bio, 1, 500);
+    }
+
+    // about validation
+    function isValidAboutContent(data) {
+      return data.keys().hasAll(["title", "desc1", "desc2"]) &&
+             isValidString(data.title, 1, 200) &&
+             isValidString(data.desc1, 1, 1000) &&
+             isValidString(data.desc2, 1, 1000);
+    }
+
+    // projects validation
+    function isValidProject(data) {
+      return data.keys().hasAll(["name", "description", "category", "tags", "status"]) &&
+             isValidString(data.name, 1, 150) &&
+             isValidString(data.description, 1, 1000) &&
+             isValidString(data.category, 1, 100) &&
+             data.tags is list &&
+             data.tags.size() <= 15 &&
+             (data.status == "Completed" || data.status == "In Progress" || data.status == "Optimizing");
+    }
+
+    // services validation
+    function isValidService(data) {
+      return data.keys().hasAll(["title", "description"]) &&
+             isValidString(data.title, 1, 100) &&
+             isValidString(data.description, 1, 1000);
+    }
+
+    // social_links validation
+    function isValidSocialLinks(data) {
+      return data.keys().hasAny(["linkedin", "instagram", "github", "email", "cvUrl"]);
+    }
+
+    // messages validation (contact form submit)
+    function isValidMessage(data) {
+      return data.keys().hasAll(["name", "email", "message", "createdAt"]) &&
+             isValidString(data.name, 1, 100) &&
+             isValidString(data.email, 5, 100) &&
+             isValidString(data.message, 10, 3000);
+    }
+
+    // 2. hero_content rules
+    match /hero_content/{documentId} {
+      allow read: if true;
+      allow write: if isAdmin() && (documentId == "landing") && isValidHeroContent(request.resource.data);
+    }
+
+    // 3. about rules
+    match /about/{documentId} {
+      allow read: if true;
+      allow write: if isAdmin() && (documentId == "biography") && isValidAboutContent(request.resource.data);
+    }
+
+    // 4. projects rules
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidProject(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 5. skills rules
+    match /skills/{skillId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 6. services rules
+    match /services/{serviceId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidService(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 7. social_links rules
+    match /social_links/{documentId} {
+      allow read: if true;
+      allow write: if isAdmin() && (documentId == "handles") && isValidSocialLinks(request.resource.data);
+    }
+
+    // 8. messages (inbound contact submits) rules
+    match /messages/{messageId} {
+      allow read: if isAdmin();
+      allow create: if isValidMessage(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    // 9. settings rules
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 10. automations rules
+    match /automations/{automationId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 11. provided_images rules
+    match /provided_images/{imageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

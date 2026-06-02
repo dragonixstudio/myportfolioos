@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Dragonix Portfolio",
+  "description": "An award-winning premium creative technologist portfolio for Zain Khan (Dragonix), featuring full interactive dashboards, immersive animations, and dynamic Canvas effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
